@@ -24,11 +24,11 @@ LODs use the `".lod` file extension and live in the `appearance/lod/` directory
 ## LODs Collection (2):
 * **Name is important for export. The exporter looks for the collection whose name starts with "LODs", so "LODs.001" is okay**
 * A Blender Collection which represents the different fidelity meshes that comprise the LOD. 
-* You should create new Blender mesh objects under this collection (3). These are the main visual meshes for the LOD. See the [[Mesh]] page for more info on how to create SWG meshes in Blender.
+* You should create new Blender mesh objects under this collection. These (3) are the main visual meshes for the LOD. See the [[Mesh]] page for more info on how to create SWG meshes in Blender.
  * Each Object needs a Float type Custom Property named "Distance". The value is the distance, in meters, that this version of the mesh "pops out" (and the next mesh will be used instead). 
    * NOTE: Make sure you are creating a Custom Property on the Blender Object, not the Mesh Data. 
    * NOTE: When creating Float type Custom Properties, the default 'Maximum' value is 1.0, which will limit you from assigning anything higher to the value until you change it. You can set the Maximum to any sufficiently high number, but something like 16000 is a good idea since Blender will 'remember' this Maximum for subsequent Custom Property edit sessions, which will save some keystrokes. 
-  * The names of the objects are NOT important. At export time, the exporter will use the root collection name, plus the 'Distance' Custom Property on each mesh object to determine the names of each child .msh (_l0, _l1, _l2, etc.)
+  * **The names of the objects are NOT important**. At export time, the exporter will use the root collection name, plus the 'Distance' Custom Property on each mesh object to determine the names of each child .msh (_l0, _l1, _l2, etc.)
 ## Hardpoints Collection (4):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Hardpoints", so "Hardpoints.001" is okay**
 * Under the root collection is another collection, "Hardpoints". This represents the collection of hardpoints associated with the LOD. 
