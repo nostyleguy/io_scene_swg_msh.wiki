@@ -7,6 +7,8 @@ An LOD (level of detail) is a concept used for many static objects in SWG. While
 * Test and Write shapes: these are optional, generally simple, meshes that improve performance of the culling system used to render the world. Full disclosure, I am not familiar enough with the usage of these shapes to prescribe how you should author them, but you can import some SOE .lods to see examples. The add-on handles both importing and exporting them, even if I don't know they're used.
 * Floor file: while floors are typically used for Portalized Objects (.pob), there are cases of non-enterable buildings or city structures that need a floor, such as the Bazaar, Shuttle Ports, and Banks player cities. 
 
+LODs use the `".lod` file extension and live in the `appearance/lod/` directory
+
 # How to get started:
 
 * SWG -> LOD -> Create basic LOD Hierarchy
