@@ -16,36 +16,38 @@ LODs use the `".lod` file extension and live in the `appearance/lod/` directory
 
 # Blender Hierarchy Explained:
 
-## "your_lod_name_here" (Blender Collection)
+![Example LOD Hierarchy](https://i.imgur.com/3kvJkcg.png)
+
+## Main LOD collection (1)
 * The starting point of an LOD is a Blender Collection. The name of this collection is effectively the name of the LOD and will be used when exporting the .lod file
 * Whenever you want to export your LOD, make sure you have this collection selected in the hierarchy, not any lower collection or object!
-## "LODs" (Collection):
+## LODs Collection (2):
 * **Name is important for export. The exporter looks for the collection whose name starts with "LODs", so "LODs.001" is okay**
 * A Blender Collection which represents the different fidelity meshes that comprise the LOD. 
-* You should create new Blender mesh objects under this collection. These are the main visual meshes for the LOD. See the [[Mesh]] page for more info on how to create SWG meshes in Blender.
+* You should create new Blender mesh objects under this collection (3). These are the main visual meshes for the LOD. See the [[Mesh]] page for more info on how to create SWG meshes in Blender.
  * Each Object needs a Float type Custom Property named "Distance". The value is the distance, in meters, that this version of the mesh "pops out" (and the next mesh will be used instead). 
    * NOTE: Make sure you are creating a Custom Property on the Blender Object, not the Mesh Data. 
    * NOTE: When creating Float type Custom Properties, the default 'Maximum' value is 1.0, which will limit you from assigning anything higher to the value until you change it. You can set the Maximum to any sufficiently high number, but something like 16000 is a good idea since Blender will 'remember' this Maximum for subsequent Custom Property edit sessions, which will save some keystrokes. 
   * The names of the objects are NOT important. At export time, the exporter will use the root collection name, plus the 'Distance' Custom Property on each mesh object to determine the names of each child .msh (_l0, _l1, _l2, etc.)
-## "Hardpoints" (Collection):
+## Hardpoints Collection (4):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Hardpoints", so "Hardpoints.001" is okay**
 * Under the root collection is another collection, "Hardpoints". This represents the collection of hardpoints associated with the LOD. 
- * To create a hardpoint, create an "Empty Arrows" object and place it where you want. The name of the empty object becomes the hardpoint name in SWG. 
+ * To create a hardpoint, create an "Empty Arrows" object (5) and place it where you want. The name of the empty object becomes the hardpoint name in SWG. 
  * NOTE: Blender and SWG have different coordinate systems, which is why (generally) your Mesh should face "down the Y axis" in Blender in order to get it to point "forward" in SWG. For Hardpoints, however, this convention is not true. When it comes to Hardpoints, you want the axes represented by the Empty Arrows object to look exactly like they would in SWG: Z-forward, Y-up, and X-left/right.
 
-## "Floor" (Collection):
+## Floor Collection (6):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Floor", so "Floor.001" is okay**
-* There may only be one Blender Mesh object under this collection, its name is NOT important. This is assumed to be the Floor Mesh
+* There may only be one Blender Mesh object (7) under this collection, its name is NOT important. This is assumed to be the Floor Mesh
 * Floor meshes are used by SWG to mark where actors can walk. They also have meta-data such as Crossable vs Uncrossable edges, edges that mark the sides of Ramps, and "nodes" used to generate Path Graphs which NPCs use to navigate. 
 * See the [[Floor]] page for more info.
 
-## "Radar/Test/Write" (Collection):
+## Radar/Test/Write Collection (8):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Radar/Test/Write", so "Radar/Test/Write.001" is okay**
-* There may be up to 3 mesh objects in this collection. The name of each informs the exporter whether its to be the Radar Shape, Test Shape, or Write Shape.
+* There may be up to 3 mesh objects in this collection (9, 10, 11). The name of each informs the exporter whether its to be the Radar Shape, Test Shape, or Write Shape.
 * For all 3, you do not need to UV map, nor even assign a material. Only the vertex positions and triangles are exported.
 * For the Radar, the Z 'height' of the mesh is largely irrelevant since it will be projected orthographically on the overhead map. However, multiple overlapping triangles will result in darker/lighter areas of the shape on the overhead map. 
 
-## "Collision" (Collection):
+## Collision Collection (12):
 
 * **Name is important for export. The exporter looks for the collection whose name starts with "Collision", so "Collision.001" is okay**
 
@@ -63,7 +65,7 @@ This collection represents the object's collision extents in SWG. Collision is u
    * Always keep the cylinder's verts in the default positions, instead use the object's scale to achieve the size you want. 
    * While you can non-uniformly scale the X and Y in Blender to achieve an elliptical cylinder, SWG will not respect this. 
      * You can scale the Height (Z) and radius (X/Y) independently however.
- * For SWG Mesh Extents, create a regular Blender Mesh object and ensure the name starts with "CMesh".
+ * For SWG Mesh Extents, create a regular Blender Mesh object and ensure the name starts with "CMesh" (13).
    * Generally, any geometry is okay. It does not necessarily need to be convex or anything like that. 
    * Before exporting, make sure all Transform modifiers are applied. For instance if you moved/scaled the CMesh in Object mode, this change will not be reflected in the CMesh until you Apply Transform Modifiers
 ### Composite and Detail Collision Extents:
