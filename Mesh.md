@@ -27,6 +27,6 @@ You must use one, and only one, Blender mesh object to comprise your one SWG MSH
    * Make the new Empty a child of a mesh object:
      * In Object Mode, multi-select the Arrow then the Mesh
      * Ctrl+P -> Object
-   * NOTE: Blender does not allow more than 1 object to have the same name in a scene, but for SWG, it is perfectly valid to have multiple same-named hardpoints (for example, guns with multiple barrels will have multiple "muzzle" hardpoints and the client will happily shoot effects out of all of them automatically). To accommodate this, the exporter will strip anything after an initial period ('.'), so 3 Empty Arrows named "muzzle", "muzzle.001" and even "muzzle.this_probably_wasn't_generated_by_blender_but_you_get_the_idea" will all export as separate hardpoints named "muzzle"
+   * NOTE: The name of the empty becomes the Hardpoint name, but Blender does not allow more than 1 object to have the same name in a scene, but for SWG, it is perfectly valid to have multiple same-named hardpoints (for example, guns with multiple barrels will have multiple "muzzle" hardpoints and the client will happily shoot effects out of all of them automatically). To accommodate this, the exporter will strip anything after an initial period ('.'), so 3 Empty Arrows named "muzzle", "muzzle.001" and even "muzzle.this_probably_wasn't_generated_by_blender_but_you_get_the_idea" will all export as separate hardpoints named "muzzle"
 
 
