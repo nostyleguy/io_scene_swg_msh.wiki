@@ -29,12 +29,12 @@ You must use one, and only one, Blender mesh object to comprise your one SWG MSH
      * Ctrl+P -> Object
    * NOTE: The name of the empty becomes the Hardpoint name, however Blender does not allow more than 1 object to have the same name in a scene, but in SWG, it is perfectly valid to have multiple same-named hardpoints (for example, guns with multiple barrels will have multiple "muzzle" hardpoints and the client will happily shoot effects out of all of them automatically). To accommodate this, the exporter will strip anything after an initial period ('.'), so 3 Empty Arrows named "muzzle", "muzzle.001" and even "muzzle.this_probably_wasn't_generated_by_blender_but_you_get_the_idea" will all export as separate hardpoints named "muzzle"
 
-## .msh Import settings:
+## Import settings:
 
 * TODO
 
 
-## .msh Output settings:
+## Output settings:
 
 * TODO
 
