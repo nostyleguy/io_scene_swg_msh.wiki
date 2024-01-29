@@ -80,4 +80,4 @@ This collection represents the object's collision extents in SWG. Collision is u
 
 ## Output settings:
 
-* Export Children: Whether or not to export each individual mesh object under "LODs" to a separate .msh file. This is mandatory whenever you change the actual geometry of any of the LOD meshes, but you can uncheck this to save some time when you have only modified, for example, the floor, hardpoints, or collision associated with this LOD. 
+* Export Children: Whether or not to export each individual mesh object under "LODs" to a separate .msh file. This is mandatory whenever you change the actual geometry of any of the LOD meshes, but you can uncheck this to save some time when you have only modified, for example, the floor, hardpoints, or collision associated with this LOD. Otherwise, the exporter will still export the LOD meshes, even if they haven't changed.
