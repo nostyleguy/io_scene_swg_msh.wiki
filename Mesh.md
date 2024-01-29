@@ -17,7 +17,7 @@ Just create a typical Mesh object in Blender. The name of the object will become
 
 ## The Main object (Mesh Object):
 
-You must use one, and only one, Blender mesh object to comprise your one SWG MSH. Some common formats (FBX) will use multiple objects in a hierarchy to comprise one object, but this is not supported by the add-on. The only exception are "hardpoints", discussed below. 
+You must use one, and only one, Blender mesh object to comprise your one SWG MSH. Some common formats (FBX) will use multiple objects in a hierarchy to comprise one object, but this is not supported by the add-on. The only exception is "hardpoints", discussed below. 
    * NOTE: You may use multiple materials on one object. These will map to multiple SPS (Shader Primitive Set) chunks in your MSH file, each using a different SWG shader. You would use typical Blender per-face material assignment to achieve this. 
 
 ## Hardpoints (Empty Arrows):
