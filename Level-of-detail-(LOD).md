@@ -71,3 +71,13 @@ This collection represents the object's collision extents in SWG. Collision is u
 * In SWG, a "broad-phase" collision extent can serve as a first-pass for collision detection. This is generally a simple collision extent (sphere, box) which encompasses all other collision extents. The system knows it doesn't need to test against any of the finer-grained extents if the broad-phase extent wasn't intersected.
    * In Blender, you can create a broad-phase collision extent by creating any of the valid objects in Basic Collision Extents and adding a "broadphase" Boolean type Custom Property set to True. 
    * You can create multiple broad-phase collision extents to act as a composite for the broad-phase
+
+
+## Import settings:
+
+* TODO
+
+
+## Output settings:
+
+* Export Children: Whether or not to export each individual mesh object under "LODs" to a separate .msh file. This is mandatory whenever you change the actual geometry of any of the LOD meshes, but you can uncheck this to save some time when you have only modified, for example, the floor, hardpoints, or collision associated with this LOD. 
