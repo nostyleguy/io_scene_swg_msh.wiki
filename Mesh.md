@@ -15,6 +15,8 @@ Just create a typical Mesh object in Blender. The name of the object will become
 
 # Blender Hierarchy Explained:
 
+![Example Mesh with Hardpoint](https://i.imgur.com/4lTASIb.png)
+
 ## The Main object (Mesh Object):
 
 You must use one, and only one, Blender mesh object to comprise your one SWG MSH. Some common formats (FBX) will use multiple objects in a hierarchy to comprise one object, but this is not supported by the add-on. The only exception is "hardpoints", discussed below. 
