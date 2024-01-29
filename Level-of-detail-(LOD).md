@@ -40,8 +40,8 @@ An LOD (level of detail) is a concept used for many static objects in SWG. While
 ## "Radar/Test/Write" (Collection):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Radar/Test/Write", so "Radar/Test/Write.001" is okay**
 * There may be up to 3 mesh objects in this collection. The name of each informs the exporter whether its to be the Radar Shape, Test Shape, or Write Shape.
-* For all 3, you do not need to UV map, or even assign a material. It is simply the vertex positions and triangles that get exported
-* For the Radar, the Z 'height' of the mesh is largely irrelevant since it will be projected orthogonally on the overhead map. However, multiple overlapping triangles will result in darker/lighter areas of the shape on the overhead map. 
+* For all 3, you do not need to UV map, nor even assign a material. Only the vertex positions and triangles are exported.
+* For the Radar, the Z 'height' of the mesh is largely irrelevant since it will be projected orthographically on the overhead map. However, multiple overlapping triangles will result in darker/lighter areas of the shape on the overhead map. 
 
 ## "Collision" (Collection):
 
