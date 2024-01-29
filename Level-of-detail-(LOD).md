@@ -1,0 +1,40 @@
+# Level of detail (LOD)
+
+# How to get started:
+
+* SWG -> LOD -> Create basic LOD Hierarchy
+
+
+# Blender Hierarchy Explained:
+
+## Root collection
+* The starting point of an LOD is a Blender Collection. The name of this collection is effectively the name of the LOD and will be used when exporting the .lod file
+* Whenever you want to export your LOD, make sure you have this collection selected in the hierarchy, not any lower collection or object!
+## "LODs":
+* A Blender Collection which represents the different fidelity meshes that comprise the LOD. 
+* You should create new Blender mesh objects under this collection. These are the main visual meshes for the LOD. See the MSH page for more info on how to create SWG meshes in Blender.
+ * Each Object needs a Float type Custom Property named "Distance". The value is the distance, in meters, that this version of the mesh "pops out" (and the next mesh will be used instead). 
+   * NOTE: Make sure you are creating a Custom Property on the Blender Object, not the Mesh Data. 
+   * NOTE: When creating Float type Custom Properties, the default 'Maximum' value is 1.0, which will limit you from assigning anything higher to the value until you change it. You can set the Maximum to any sufficiently high number, but something like 16000 is a good idea since Blender will 'remember' this Maximum for subsequent Custom Property edit sessions, which will save some keystrokes. 
+  * The names of the objects are NOT important. At export time, the exporter will use the root collection name, plus the 'Distance' Custom Property on each mesh object to determine the names of each child .msh (_l0, _l1, _l2, etc.)
+## "Hardpoints":
+* Under the root collection is another collection, "Hardpoints". This represents the collection of hardpoints associated with the LOD. 
+ * To create a hardpoint, create an "Empty Arrows" object and place it where you want. The name of the empty object becomes the hardpoint name in SWG. 
+ * NOTE: Blender and SWG have different coordinate systems, which is why (generally) your Mesh should face "down the Y axis" in Blender in order to get it to point "forward" in SWG. For Hardpoints, however, this convention is not true. When it comes to Hardpoints, you want the axes represented by the Empty Arrows object to look exactly like they would in SWG: Z-forward, Y-up, and X-left/right.  
+## "Collision":
+
+This collection represents the object's collision extents in SWG. Collision is used for things like line-of-sight checks on the ground, and laser collision detection in space. It is NOT the same as floors, which govern where an actor can walk. 
+
+### Basic Collision Extents:
+* A Blender Collection which represents the collision extent(s) for this LOD.
+ * For SWG BoxExtents, use an Empty Box
+   * Keep the Size (1,1,1) and instead use the object's scale to achieve the size you want.
+ * For SWG SphereExtents, use an Empty Sphere
+   * Keep the Radius 1, and instead use the object's scale to achieve the size you want. 
+   * Always keep your spheres uniformly scaled. While you can skew them in Blender, SWG will not respect this.
+ * For SWG CylinderExtents, create a Cylinder Mesh and ensure the name starts with "Cyln".
+   * Always keep the cylinder in the default "Up" orientation. While you can rotate the cylinder in Blender, SWG only knows about vertical cylinders
+   * Always keep the cylinder's verts in the default positions, instead use the object's scale to achieve the size you want. 
+   * While you can non-uniformly scale the X and Y in Blender to achieve an elliptical cylinder, SWG will not respect this. 
+     * You can scale the Height (Z) and radius (X/Y) independently however.
+
