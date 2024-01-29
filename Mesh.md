@@ -10,7 +10,7 @@ Meshes use the `".msh` file extension and live in the `appearance/mesh/` directo
 
 # How to get started:
 
-Just create a typical Mesh object in Blender. The name of the object will become the name of the .msh file (without the extension).
+Just create a typical Mesh object in Blender. The name of the object will become the name of the .msh file (do not add the extension yourself).
 
 
 # Blender Hierarchy Explained:
