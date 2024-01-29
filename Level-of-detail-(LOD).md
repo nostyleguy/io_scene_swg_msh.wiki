@@ -7,7 +7,7 @@
 
 # Blender Hierarchy Explained:
 
-## <Root> (Blender Collection)
+## "your_lod_name_here" (Blender Collection)
 * The starting point of an LOD is a Blender Collection. The name of this collection is effectively the name of the LOD and will be used when exporting the .lod file
 * Whenever you want to export your LOD, make sure you have this collection selected in the hierarchy, not any lower collection or object!
 ## "LODs" (Collection):
