@@ -4,6 +4,7 @@ An LOD (level of detail) is a concept used for many static objects in SWG. While
 * The actual LOD configuration such that a lower fidelity meshes are used when the object is further away from the player
   * NOTE: While an LOD file contains the information about what mesh to use at what distance, the actual mesh data will still be stored in separate .msh files.
 * Radar shape: the footprint of the object displayed on the overhead map
+* Test and Write shapes: these are meshes that optionally improve performance of the culling system used to render the world. To be perfectly honest, I am not familiar enough with the usage of these shapes to prescribe how you should author them, but you can import some SOE .lods to see examples.
 * Floor file: while floors are typically used for Portalized Objects (.pob), there are cases of non-enterable buildings or city structures that need a floor, such as the Bazaar, Shuttle Ports, and Banks player cities. 
 
 # How to get started:
