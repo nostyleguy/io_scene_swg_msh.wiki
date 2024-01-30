@@ -11,7 +11,7 @@ LODs use the `".lod` file extension and live in the `appearance/lod/` directory
 
 # How to get started:
 
-* SWG -> LOD -> Create basic LOD Hierarchy
+* SWG -> Level Of Detail (LOD) -> Create a basic LOD Hierarchy
 
 
 # Blender Hierarchy Explained:
