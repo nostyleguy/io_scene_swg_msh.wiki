@@ -9,7 +9,7 @@ An LOD (level of detail) is a concept used for many static objects in SWG. While
 
 LODs use the `".lod` file extension and live in the `appearance/lod/` directory
 
-An LOD may also be used as the first room in a [[Portalized Object]] hierarchy
+An LOD may also be used as the first room in a [[POB|Portalized-Object-(POB)]] hierarchy
 
 # How to get started:
 
@@ -26,7 +26,7 @@ An LOD may also be used as the first room in a [[Portalized Object]] hierarchy
 ## LODs Collection (2):
 * **Name is important for export. The exporter looks for the collection whose name starts with "LODs", so "LODs.001" is okay**
 * A Blender Collection which represents the different fidelity meshes that comprise the LOD. 
-* You should create new Blender mesh objects under this collection. These (3) are the main visual meshes for the LOD. See the [[Mesh]] page for more info on how to create SWG meshes in Blender.
+* You should create new Blender mesh objects under this collection. These (3) are the main visual meshes for the LOD. See the [[Mesh|Mesh-(Static)]] page for more info on how to create SWG meshes in Blender.
  * Each Object needs a Float type Custom Property named "distance". The value is the distance, in meters, that this version of the mesh "pops out" (and the next mesh will be used instead). 
    * NOTE: Make sure you are creating a Custom Property on the Blender Object, not the Mesh Data: 
      * ![Distance Custom Property](https://i.imgur.com/eWSRMaO.png)
