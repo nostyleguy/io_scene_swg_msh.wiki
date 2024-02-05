@@ -65,7 +65,7 @@ This collection represents the object's collision extents in SWG. Collision is u
    * Always keep the cylinder in the default "Up" orientation. While you can rotate the cylinder in Blender, SWG only knows about vertical cylinders
    * Always keep the cylinder's verts in the default positions, instead use the object's scale to achieve the size you want. 
    * While you can non-uniformly scale the X and Y in Blender to achieve an elliptical cylinder, SWG will not respect this. 
-     * You can scale the Height (Z) and radius (X/Y) independently however.
+     * You can scale the Height (Z) and radius (X and Y) independently however.
  * For SWG Mesh Extents, create a regular Blender Mesh object and ensure the name starts with "CMesh" (13).
    * Generally, any geometry is okay. It does not necessarily need to be convex or anything like that. 
    * Before exporting, make sure all Transform modifiers are applied. For instance if you moved/scaled the CMesh in Object mode, this change will not be reflected in the CMesh until you Apply Transform Modifiers
