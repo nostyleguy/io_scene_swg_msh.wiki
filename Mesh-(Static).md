@@ -1,6 +1,6 @@
 # Background:
 
-An Mesh is the actual 3D geometry (verts, triangles, normals, UVs, etc.) used for nearly all static objects in SWG. This does not included most clothing, since it is technically animated, and thus uses an MGN.
+A "static mesh" is the actual 3D geometry (verts, triangles, normals, UVs, etc.) used for nearly all static objects in SWG. This does not included most clothing, since it is technically animated, and thus uses an MGN.
 
 Meshes do NOT contain the actual materials used on the object ("shader" in SWG parlance), nor their textures, but instead the mesh refers to the shader by filename, and the shaders, in turn, refer to textures by filename. 
 
