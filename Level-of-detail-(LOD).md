@@ -37,6 +37,7 @@ An LOD may also be used as the first room in a [[Portalized Object]] hierarchy
 * Under the root collection is another collection, "Hardpoints". This represents the collection of hardpoints associated with the LOD. 
  * To create a hardpoint, create an "Empty Arrows" object (5) and place it where you want. The name of the empty object becomes the hardpoint name in SWG. 
  * NOTE: Blender and SWG have different coordinate systems, which is why (generally) your Mesh should face in the +Y direction in Blender in order to get it to point "forward" (+Z) in SWG. For Hardpoints in Blender, use the Blender convention (Y forward, Z Up). This will get translated to the SWG convention (Z Forward, Y Up) on export. You can use a tool like SOE Viewer, or a Debug/Optimized client, to visualize the hardpoints in-game more easily. When in doubt, import a SWG LOD and see how the hardpoints translate to Blender. 
+  * ![Hardpoints Examples](https://i.imgur.com/DhFrbrD.png)
 
 ## Floor Collection (6):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Floor", so "Floor.001" is okay**
