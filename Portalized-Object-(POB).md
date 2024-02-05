@@ -16,13 +16,62 @@ Meshes use the `".pob` file extension and live in the `appearance/` directory
 
 ![POB Example](https://i.imgur.com/RXDCPsA.png)
 
+## Main POB Collection (1):
 
-## Import settings:
+* The starting point of a POB is a Blender Collection. The name of this collection is effectively the name of the POB and will be used when exporting the .pob file
+* Whenever you want to export your LOD, make sure you have this collection selected in the hierarchy, not any lower collection or object!
 
-* TODO
+## r0 cell (2)
 
+Each child collection under the main POB collection represents 1 cell of the POB. Every cell is similar, but the first one, often named 'r0', is special. It represents the exterior appearance of this building/ship. It is also the only cell whose Appearance can be a full [[LOD|Level-of-detail-(LOD)]], rather than a simple [[Mesh|Static-Mesh-(MSH)]].
 
-## Output settings:
+### Appearance (3):
+
+* **Name is important for export. The exporter looks for either a Collection or Object whose name starts with "Appearance_". The rest of the name does not _technically_ have to match the main POB name, though it helps provide context when you have many other collections collapsed in the hierarchy view.**
+
+* If the Appearance is a Collection, you are telling the exporter that this cells appearance should use an LOD, which allows you to add:
+  * Multiple meshes for lower levels of detail
+  * Hardpoints
+  * Radar, Test, and Write shapes
+
+### Collision Collection (4):
+
+This collection represents the collision extents used for the cell. In general, this follows all the same rules as the Collision Collection in an [[LOD|Level-of-detail-(LOD)]]. Frequently, the exterior cell has a basic Mesh Extent (5). Interior cells often have no collision, but they may, which is used to block line-of-sight for things like ranged attacks. 
+
+### Portals Collection (6):
+
+This collection should contain links to all the Portal Objects used by this cell. Since a portal necessarily connects 2 cells, the same Portal Object should be linked to the Portals Collection in both cells. 
+
+* To link a Portal Object to another collection, select it in the hierarchy and hit Shift + M. 
+
+### Lights Collection (7):
+
+This collection represents all the lights contained within the cell. This add-on uses Blender's lights to represent SWG lights, with the following mapping:
+
+* SWG's Directional Light => Blender's Sun Light
+* SWG's Ambient Light => Blender's Area Light
+* SWG's Point Light => Blender's Point Light
+
+* **NOTE: At this time, some properties stored in a SWG light can't be accurately recreated in Blender. The type, location, orientation and (diffuse) color are the only things supported right now.**
+
+### Floor Object (8):
+
+This mesh object represents the [[floor|Floor-(FLR)]] for the cell. 
+
+* **Name is important for export. The exporter looks for 1 mesh whose name starts with "Floor" to identify the floor for each cell**
+
+### Additional Cell Collections (9, 10):
+
+Each collection immediately under the main POB collection represents a separate cell of the POB. For non-r0 (exterior) cells, the Appearance should be a simple [[mesh|Static-Mesh-(MSH)]] object. Otherwise, all its children collections (Collision, Portals, Lights) follow the rules for the r0 cell.
+
+# Advice for Portals
+* Portals must be separate mesh objects, linked into the Portals Collection of both rooms they are meant to link
+* Their name is not important, the exporter will pick them up by virtue of being in a "Portals_" collection, but the convention 'p0', 'p1', etc. makes it easier to track what you see in the .pob file. 
+* Portals should face "into" whichever room they appear "first" in the overall hierarchy. So a front door in r0 should appear solid from the outside, but invisible (due to backface culling) from the inside. A doorway between two inner cells should point toward whichever cell comes "first" meaning, is higher in the hierarchy. 
+  * If you ever export a POB, and the portal doesn't seem to look into the next room appropriately, you should try flipping the normals of the portal geometry and re-exporting. 
+
+# Inport settings:
+# Output settings:
 
 * TODO
 
