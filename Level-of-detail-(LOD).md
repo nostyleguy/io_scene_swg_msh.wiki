@@ -71,9 +71,10 @@ This collection represents the object's collision extents in SWG. Collision is u
    * Before exporting, make sure all Transform modifiers are applied. For instance if you moved/scaled the CMesh in Object mode, this change will not be reflected in the CMesh until you Apply Transform Modifiers
 ### Composite and Detail Collision Extents:
 * In SWG, you can combine any/all of the above types of Extents into Composite Extents in order to achieve more complex collision (without necessarily using a Cmesh). In Blender this is automatically handled by just adding more than 1 valid object in the Collision collection.
-* In SWG, a "broad-phase" collision extent can serve as a first-pass for collision detection. This is generally a simple collision extent (sphere, box) which encompasses all other collision extents. The system knows it doesn't need to test against any of the finer-grained extents if the broad-phase extent wasn't intersected.
+* In SWG, a "broad-phase" collision extent can serve as a first-pass for collision detection. The broad-phase collision extents do not actually cause collision resolution, but serve to let the system know if it even needs to check against the non-broad-phase, a.k.a "fine-grained", collision extents. This is generally a simple collision extent (sphere, box) which encompasses all other collision extents.
    * In Blender, you can create a broad-phase collision extent by creating any of the valid objects in Basic Collision Extents and adding a "broadphase" Boolean type Custom Property set to True. 
-   * You can create multiple broad-phase collision extents to act as a composite for the broad-phase
+   * You can create multiple broad-phase collision extents to act as a composite for the broad-phase.
+     * An example of this is nebulon_frigate.lod, which has a 3-box broad-phase and then many smaller boxes + spheres as the fine grained collision.
 
 
 ## Import settings:
