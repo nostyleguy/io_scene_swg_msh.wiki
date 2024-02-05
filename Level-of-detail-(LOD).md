@@ -28,15 +28,13 @@ LODs use the `".lod` file extension and live in the `appearance/lod/` directory
  * Each Object needs a Float type Custom Property named "Distance". The value is the distance, in meters, that this version of the mesh "pops out" (and the next mesh will be used instead). 
    * NOTE: Make sure you are creating a Custom Property on the Blender Object, not the Mesh Data: 
      * !["Distance" Custom Property](https://i.imgur.com/gpk6Tk5.png)
-   * NOTE: When creating Float type Custom Properties, the default 'Maximum' value is 1.0, which will limit you from assigning anything higher to the value until you change it. You can set the Maximum to any sufficiently high number, but something like 16000 is a good idea since Blender will 'remember' this Maximum for subsequent Custom Property edit sessions, which will save some keystrokes: 
-
-     * !["Distance" Custom Property - Edit Maximum](https://i.imgur.com/n9KNQRh.png)
-  * **The names of the objects are NOT important**. At export time, the exporter will use the root collection name, plus the 'Distance' Custom Property on each mesh object to determine the names of each child .msh (_l0, _l1, _l2, etc.)
+   * You can use then menu option: SWG -> LOD -> "Add 'distance' Custom Property to selected", to add the CP to all selected meshes. The default values will start at 50m, and increment by 50m per additional mesh. You can obviously change the values afterwards.
+  * **The names of the objects are NOT important**. At export time, the exporter will use the root collection name, plus the 'Distance' Custom Property on each mesh object to derive the names of each child .msh (_l0, _l1, _l2, etc.)
 ## Hardpoints Collection (4):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Hardpoints", so "Hardpoints.001" is okay**
 * Under the root collection is another collection, "Hardpoints". This represents the collection of hardpoints associated with the LOD. 
  * To create a hardpoint, create an "Empty Arrows" object (5) and place it where you want. The name of the empty object becomes the hardpoint name in SWG. 
- * NOTE: Blender and SWG have different coordinate systems, which is why (generally) your Mesh should face "down the Y axis" in Blender in order to get it to point "forward" in SWG. For Hardpoints, however, this convention is not true. When it comes to Hardpoints, you want the axes represented by the Empty Arrows object to look exactly like they would in SWG: Z-forward, Y-up, and X-left/right.
+ * NOTE: Blender and SWG have different coordinate systems, which is why (generally) your Mesh should face in the +Y direction in Blender in order to get it to point "forward" (+Z) in SWG. For Hardpoints in Blender, use the Blender convention (Y forward, Z Up). This will get translated to the SWG convention (Z Forward, Y Up) on export. You can use a tool like SOE Viewer, or a Debug/Optimized client, to visualize the hardpoints in-game more easily. When in doubt, import a SWG LOD and see how the hardpoints translate to Blender. 
 
 ## Floor Collection (6):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Floor", so "Floor.001" is okay**
