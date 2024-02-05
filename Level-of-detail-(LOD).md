@@ -9,6 +9,8 @@ An LOD (level of detail) is a concept used for many static objects in SWG. While
 
 LODs use the `".lod` file extension and live in the `appearance/lod/` directory
 
+An LOD may also be used as the first room in a [[Portalized Object]] hierarchy
+
 # How to get started:
 
 * SWG -> LOD (level of detail)  -> Create a basic LOD Hierarchy
