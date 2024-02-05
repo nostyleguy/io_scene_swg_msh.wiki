@@ -29,7 +29,7 @@ An LOD may also be used as the first room in a [[Portalized Object]] hierarchy
 * You should create new Blender mesh objects under this collection. These (3) are the main visual meshes for the LOD. See the [[Mesh]] page for more info on how to create SWG meshes in Blender.
  * Each Object needs a Float type Custom Property named "distance". The value is the distance, in meters, that this version of the mesh "pops out" (and the next mesh will be used instead). 
    * NOTE: Make sure you are creating a Custom Property on the Blender Object, not the Mesh Data: 
-     * !["Distance" Custom Property](https://i.imgur.com/gpk6Tk5.png)
+     * ![Distance Custom Property](https://i.imgur.com/eWSRMaO.png)
    * You can use then menu option: SWG -> LOD -> "Add 'distance' Custom Property to selected", to add the CP to all selected meshes. The default values will start at 50m, and increment by 50m per additional mesh. You can obviously change the values afterwards.
   * **The names of the objects are NOT important**. At export time, the exporter will use the root collection name, plus the 'Distance' Custom Property on each mesh object to derive the names of each child .msh (_l0, _l1, _l2, etc.)
 ## Hardpoints Collection (4):
