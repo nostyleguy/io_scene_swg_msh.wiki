@@ -65,7 +65,8 @@ This mesh object represents the [[floor|Floor-(FLR)]] for the cell.
 Each collection immediately under the main POB collection represents a separate cell of the POB. For non-r0 (exterior) cells, the Appearance should be a simple [[mesh|Static-Mesh-(MSH)]] object. Otherwise, all its children collections (Collision, Portals, Lights) follow the rules for the r0 cell.
 
 # Advice for Portals
-* Portals must be separate mesh objects, linked into the Portals Collection of both rooms they are meant to link
+* Portals must be separate mesh objects, linked into the Portals Collection of both rooms they are meant to link.
+   * A "window" should link whatever room its in, and r0. 
 * Their name is not important, the exporter will pick them up by virtue of being in a "Portals_" collection, but the convention 'p0', 'p1', etc. makes it easier to track what you see in the .pob file. 
 * Portals should face "into" whichever room they appear "first" in the overall hierarchy. So a front door in r0 should appear solid from the outside, but invisible (due to backface culling) from the inside. A doorway between two inner cells should point toward whichever cell comes "first" meaning, is higher in the hierarchy. 
   * If you ever export a POB, and the portal doesn't seem to look into the next room appropriately, you should try flipping the normals of the portal geometry and re-exporting. 
