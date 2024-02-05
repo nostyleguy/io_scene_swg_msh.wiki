@@ -13,7 +13,7 @@ An LOD may also be used as the first room in a [[POB|Portalized-Object-(POB)]] h
 
 # How to get started:
 
-* SWG -> POB (Portalized Object)  -> Create a basic POB Hierarchy
+* SWG -> LOD (Level of detail)  -> Create a basic LOD Hierarchy
 
 
 # Blender Hierarchy Explained:
