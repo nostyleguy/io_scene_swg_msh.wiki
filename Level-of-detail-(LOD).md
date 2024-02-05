@@ -26,7 +26,7 @@ An LOD may also be used as the first room in a [[POB|Portalized-Object-(POB)]] h
 ## LODs Collection (2):
 * **Name is important for export. The exporter looks for the collection whose name starts with "LODs", so "LODs.001" is okay**
 * A Blender Collection which represents the different fidelity meshes that comprise the LOD. 
-* You should create new Blender mesh objects under this collection. These (3) are the main visual meshes for the LOD. See the [[Mesh|Mesh-(Static)]] page for more info on how to create SWG meshes in Blender.
+* You should create new Blender mesh objects under this collection. These (3) are the main visual meshes for the LOD. See the [[Mesh|Static-Mesh-(MSH)]] page for more info on how to create SWG meshes in Blender.
  * Each Object needs a Float type Custom Property named "distance". The value is the distance, in meters, that this version of the mesh "pops out" (and the next mesh will be used instead). 
    * NOTE: Make sure you are creating a Custom Property on the Blender Object, not the Mesh Data: 
      * ![Distance Custom Property](https://i.imgur.com/eWSRMaO.png)
@@ -43,7 +43,7 @@ An LOD may also be used as the first room in a [[POB|Portalized-Object-(POB)]] h
 * **Name is important for export. The exporter looks for the collection whose name starts with "Floor", so "Floor.001" is okay**
 * There may only be one Blender Mesh object (7) under this collection, its name is NOT important. This is assumed to be the Floor Mesh
 * Floor meshes are used by SWG to mark where actors can walk. They also have meta-data such as Crossable vs Uncrossable edges, edges that mark the sides of Ramps, and "nodes" used to generate Path Graphs which NPCs use to navigate. 
-* See the [[Floor]] page for more info.
+* See the [[Floor-(FLR)]] page for more info.
 
 ## Radar/Test/Write Collection (8):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Radar/Test/Write", so "Radar/Test/Write.001" is okay**
