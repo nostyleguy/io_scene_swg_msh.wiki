@@ -43,7 +43,7 @@ An LOD may also be used as the first room in a [[POB|Portalized-Object-(POB)]] h
 * **Name is important for export. The exporter looks for the collection whose name starts with "Floor", so "Floor.001" is okay**
 * There may only be one Blender Mesh object (7) under this collection, its name is NOT important. This is assumed to be the Floor Mesh
 * Floor meshes are used by SWG to mark where actors can walk. They also have meta-data such as Crossable vs Uncrossable edges, edges that mark the sides of Ramps, and "nodes" used to generate Path Graphs which NPCs use to navigate. 
-* See the [[Floor-(FLR)]] page for more info.
+* See the [[Floor|Floor-(FLR)]] page for more info.
 
 ## Radar/Test/Write Collection (8):
 * **Name is important for export. The exporter looks for the collection whose name starts with "Radar/Test/Write", so "Radar/Test/Write.001" is okay**
