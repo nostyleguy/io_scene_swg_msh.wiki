@@ -37,7 +37,7 @@ The purpose of a Ramp Edge is to mark an edge which might be underneath the terr
 Some of the triangles of a floor can be logically grouped into the "fallthrough" group. This allows the terrain to take priority for collision first, until you reach parts of the exterior collision that are above the ground, such as a porch or step. Without this concept, you would be bound to the triangle geometry as soon as you were over it.
 
 In Blender, I use the "Face Maps" feature to implement this. A Face Map is just a logical group of faces, similar to a Vertex Group for vertices.
-* To create a fallthrough group, just add a Face Map to your Floor mesh named "fallthrough"(5) and assign the relevant triangles to it. 
+* To create a fallthrough group, just add a Face Map to your Floor mesh named "fallthrough"(5) and assign the relevant triangles to it (6). 
 * **NOTE**: Face Maps were removed from Blender in 4.0. As a result, this add-on is NOT compatible with any version high than that. 
 
 ## CellWaypoint (2):
