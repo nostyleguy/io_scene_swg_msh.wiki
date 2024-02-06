@@ -11,7 +11,7 @@ A floor can not exist by itself. It is always within the hierarchy of either an 
 Thus, you will get started by creating an LOD or POB, and then creating the floor object within those hierarchies. In either case, the floor is a basic mesh object. You can create it initially by selecting the faces of your visual mesh which represent the floor, duplicating them, and separating the selection into a new object. Depending on whether you're working with an LOD or POB, you must follow the following conventions:
 
 * LOD: The floor of an LOD must be in a child collection whose name starts with "Floor_". The name of the floor mesh is irrelevant
-* POB: The floor of a POB cell must be linked into the main collection for the cell. The name of the floor mesh must start with "Floor_" (2)
+* POB: The floor of a POB cell must be linked into the main collection for the cell. The name of the floor mesh must start with "Floor_" (1)
 
 # Blender Hierarchy Explained:
 
