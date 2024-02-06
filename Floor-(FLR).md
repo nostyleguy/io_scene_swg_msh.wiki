@@ -49,7 +49,8 @@ As a designer, you must add "Cell Waypoint" nodes to your floor to give NPCs an 
 * You should have at least one CellWaypoint per POB cell. More will give even better navigation within your cell.
 * The height (Z position) of the nodes is important. It should be on the plane of the triangle, not above or below. This can be hard on any non-level triangle, so avoid placing CellWaypoints on such triangles. 
 * If your floor has any concave parts, you want to set up the CellWaypoints such that connecting them would give NPCs a logical path around your cell without crossing any uncrossable edge or empty space. 
-   * You do not manually connect the nodes to each other, instead, an algorithm is ran at export to connect them in a way that takes into account edge cross-ability. You can see a preview of what this will look like by using the SWG -> FLR (Floor) -> Visualize Pathgraph menu option with the Floor object selected. This function creates a new Collection, outside your main LOD/POB, with copies of all the CellWaypoints, and lines connecting them the same way the export will. This visualization is technically now in your scene, but it is harmless. You can destroy it, or leave it. 
+   * You do not manually connect the nodes to each other, instead, an algorithm is ran at export to connect them in a way that takes into account edge cross-ability. 
+* You can see a preview of what nodes will be connected by using the SWG -> FLR (Floor) -> Visualize Pathgraph menu option with the Floor object selected. This function creates a new Collection, outside your main LOD/POB, with copies of all the CellWaypoints, and lines connecting them the same way the export will. This visualization is technically now in your scene, but it is harmless. You can destroy it, or leave it. 
 
 
 
