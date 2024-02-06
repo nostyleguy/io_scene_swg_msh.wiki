@@ -28,7 +28,7 @@ Each edge of a floor has a type (Crossable, Uncrossable, Ramp Edge). In Blender,
 * Ramp Edge (4): Mark Sharp (edge will be colored teal in edit mode)
 * Crossable: No markings
 
-The purpose of an Uncrossable edge is to mark an edge that an avatar can not cross. These will generally be around the perimeter of the floor, but not necessarily always.
+The purpose of an Uncrossable edge is to mark an edge that an avatar can not cross. These will generally be around the perimeter of the floor, but not necessarily. Any perimeter edge you want an avatar to be able to cross to get onto your floor (from the outside world, or another cell's floor) should remain crossable.
 
 The purpose of a Ramp Edge is to mark an edge which might be underneath the terrain, and also directly under a crossable edge of the floor you want an avatar to be able to enter onto. Most player houses have large subterranean ramps to accommodate the variance in SWG terrain, and use Ramp Edges to allow the player to be able to enter straight onto the 'porch' without using the actual ramp. 
 
