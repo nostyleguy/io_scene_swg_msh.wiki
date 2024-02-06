@@ -77,8 +77,13 @@ Each collection immediately under the main POB collection represents a separate 
 * Portals can be either passable or unpassable. Windows are an example of an unpassable portal. This is governed by a boolean Custom Property, 'passable'. If the CP is not present, the assumption is unpassable, so you want to add this to all your doorways. There is a menu option to add this to multiple portals at once:
    * SWG -> POB (Portalized Object) -> Mark selected portals as passable
 
+* Portals may have a "door hardpoint" which is where a door appearance will be placed. Portals without this would be for the open entry to starports, player city cantinas, etc.
+   * Add an "empty arrorws" object as a child to any portal mesh. One and only one hardpoint can be childed to each portal. The name of this object is irrelevant. 
+   * On the empty arrows object add a string type Custom Property, "doorstyle", and assign it the .iff path of the doorstyle you want to use.
+
 # Inport settings:
 # Output settings:
 
-* TODO
+* "Export Children". When true, the exporter exports all LOD/Meshes. When false, it skips over these, which can save some time if you haven't modified them. Floors and the main POB file are always exported regardless of this option
+* "Use Imported Crc". If you're modifying an existing SOE POB that you imported, and it is used in a World Snapshot, you probably want to check this. SOE  used the (original) Crc to verify a POB was valid in a World Snapshot, but this meant they couldn't modify them once they were placed. They got around this by storing the Crc within the POB, and letting Maya conditionally re-write that Crc even when the POB Crc should have changed. This option does the same thing.
 
