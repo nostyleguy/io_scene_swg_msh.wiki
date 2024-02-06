@@ -6,7 +6,7 @@ Floors use the `".flr"` file extension and live in the `appearance/collision/` d
 
 # How to get started:
 
-A floor can not exist by itself. It is always within the hierarchy of either an LOD or a POB. Editing the floor of an LOD in isolation is theoretically possible, but editing the floor of a POB cell is not logically sound because the POB's portals need to be in the scene in order for the floor to generate with the correct data about which triangles touch which portals.
+A floor can not exist by itself. It is always within the hierarchy of either an LOD or a POB. Editing the floor of an LOD in isolation is theoretically possible, but editing the floor of a POB cell is not logically valid because the POB's portals need to be considered in order for the floor to generate with the correct data about which triangles touch which portals.
 
 Thus, you will get started by creating an LOD or POB, and then creating the floor object within those hierarchies. In either case, the floor is a basic mesh object. You can create it initially by selecting the faces of your visual mesh which represent the floor, duplicating them, and separating the selection into a new object. Depending on whether you're working with an LOD or POB, you must follow the following conventions:
 
