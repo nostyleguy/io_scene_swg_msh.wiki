@@ -10,7 +10,10 @@ Meshes use the `".pob` file extension and live in the `appearance/` directory
 
 # How to get started:
 
-* SWG -> POB (Portalized Object)  -> Create a basic POB Hierarchy
+* SWG -> POB (Portalized Object) -> Create a basic POB Hierarchy
+
+You can add a basic hierarchy for 1 room by using:
+* SWG -> POB (Potalized Object) -> Add a room to the current POB Hierarchy
 
 # Blender Hierarchy Explained:
 
@@ -70,6 +73,9 @@ Each collection immediately under the main POB collection represents a separate 
 * Their name is not important, the exporter will pick them up by virtue of being in a "Portals_" collection, but the convention 'p0', 'p1', etc. makes it easier to track what you see in the .pob file. 
 * Portals should face "into" whichever room they appear "first" in the overall hierarchy. So a front door in r0 should appear solid from the outside, but invisible (due to backface culling) from the inside. A doorway between two inner cells should point toward whichever cell comes "first" meaning, is higher in the hierarchy. 
   * If you ever export a POB, and the portal doesn't seem to look into the next room appropriately, you should try flipping the normals of the portal geometry and re-exporting. 
+
+* Portals can be either passable or unpassable. Windows are an example of an unpassable portal. This is governed by a boolean Custom Property, 'passable'. If the CP is not present, the assumption is unpassable, so you want to add this to all your doorways. There is a menu option to add this to multiple portals at once:
+   * SWG -> POB (Portalized Object) -> Mark selected portals as passable
 
 # Inport settings:
 # Output settings:
