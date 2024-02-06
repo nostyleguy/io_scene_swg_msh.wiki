@@ -70,7 +70,12 @@ Each collection immediately under the main POB collection represents a separate 
 # Portals:
 * Portals must be separate mesh objects, linked into the Portals Collection of both rooms they are meant to link.
    * A "window" should link whatever room its in, and r0. 
-* Their name is not important, the exporter will pick them up by virtue of being in a "Portals_" collection, but the convention 'p0', 'p1', etc. makes it easier to track what you see in the .pob file. 
+
+* **NOTE** The portal mesh **must** be triangulated. The exporter does not do this automatically.
+
+* **NOTE** The portal object must have no unapplied transformations (move, rotate, or scale while in Object Mode). The exporter will only use the 'local' coordinates of each vertex, so any unapplied transformations will result in undesired output.
+
+* The portal object's name is not important, the exporter will pick them up by virtue of being in a "Portals_" collection, but the convention 'p0', 'p1', etc. makes it easier to track what you see in the .pob file. 
 * Portals should face "into" whichever room they appear "first" in the overall hierarchy. So a front door in r0 should appear solid from the outside, but invisible (due to backface culling) from the inside. A doorway between two inner cells should point toward whichever cell comes "first" meaning, is higher in the hierarchy. 
   * If you ever export a POB, and the portal doesn't seem to look into the next room appropriately, you should try flipping the normals of the portal geometry and re-exporting. 
 
