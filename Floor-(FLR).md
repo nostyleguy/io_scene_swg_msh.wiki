@@ -26,7 +26,7 @@ You must use one, and only one, Blender mesh object to represent your floor. You
 Each edge of a floor has a type (Crossable, Uncrossable, Ramp Edge). In Blender, I use some existing edge-related features to accommodating marking these:
 * Uncrossable (3): Mark Seam (edge will be colored red in edit mode)
 * Ramp Edge (4): Mark Sharp (edge will be colored teal in edit mode)
-* Crossable: None
+* Crossable: No markings
 
 The purpose of an Uncrossable edge is to mark an edge that an avatar can not cross. These will generally be around the perimeter of the floor, but not necessarily always.
 
