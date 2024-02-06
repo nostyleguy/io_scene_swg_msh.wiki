@@ -21,6 +21,10 @@ Thus, you will get started by creating an LOD or POB, and then creating the floo
 
 You must use one, and only one, Blender mesh object to represent your floor. You do not need to UV map or assign any materials. The triangles of the mesh become the triangles of the floor in SWG. 
 
+* **NOTE** The floor mesh **must** be triangulated. The exporter does not do this automatically, since it will generate new edges that you might want to mark a particular way, so you must always triangulate your mesh before export. 
+
+* **NOTE** It is also critical that your floor object has no unapplied transformations (move, rotate, or scale while in Object Mode). The exporter will only use the 'local' coordinates of each vertex, so any unapplied transformations will result in undesired output.
+
 ### Edge Types:
 
 Each edge of a floor has a type (Crossable, Uncrossable, Ramp Edge). In Blender, I use some existing edge-related features to accommodating marking these:
