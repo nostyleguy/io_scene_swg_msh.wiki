@@ -1,6 +1,6 @@
 # Background:
 
-A floor is a 3D mesh which represents where avatars can walk within a structure. Floors are used for both [[POBs|Portalized-Object-(POB)]] and [[LODs|Level-of-detail-(LOD)]]. An example of an LOD with a floor is the municipal bazaars which do not have interiors, but allow avatars to walk on them in certain spots but not others (walls)
+A floor is a 3D mesh which represents where avatars can walk within a structure. Floors are used for both [[POBs|Portalized-Object-(POB)]] and [[LODs|Level-of-detail-(LOD)]]. An example of an LOD with a floor is a municipal bazaar which does not have an interior, but allows avatars to walk on them in certain spots but not others.
 
 Floors use the `".flr"` file extension and live in the `appearance/collision/` directory
 
