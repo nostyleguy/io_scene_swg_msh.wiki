@@ -67,7 +67,7 @@ This mesh object represents the [[floor|Floor-(FLR)]] for the cell.
 
 Each collection immediately under the main POB collection represents a separate cell of the POB. For non-r0 (exterior) cells, the Appearance should be a simple [[mesh|Static-Mesh-(MSH)]] object. Otherwise, all its children collections (Collision, Portals, Lights) follow the rules for the r0 cell.
 
-# Advice for Portals
+# Portals:
 * Portals must be separate mesh objects, linked into the Portals Collection of both rooms they are meant to link.
    * A "window" should link whatever room its in, and r0. 
 * Their name is not important, the exporter will pick them up by virtue of being in a "Portals_" collection, but the convention 'p0', 'p1', etc. makes it easier to track what you see in the .pob file. 
@@ -81,7 +81,11 @@ Each collection immediately under the main POB collection represents a separate 
    * Add an "empty arrorws" object as a child to any portal mesh. One and only one hardpoint can be childed to each portal. The name of this object is irrelevant. 
    * On the empty arrows object add a string type Custom Property, "doorstyle", and assign it the .iff path of the doorstyle you want to use.
 
-# Inport settings:
+# Floors:
+
+Floors of adjoining cells need to use virtually identical coordinates for their "shared" edge. 
+
+# Import settings:
 # Output settings:
 
 * "Export Children". When true, the exporter exports all LOD/Meshes. When false, it skips over these, which can save some time if you haven't modified them. Floors and the main POB file are always exported regardless of this option
