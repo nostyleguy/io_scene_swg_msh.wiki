@@ -67,6 +67,8 @@ This mesh object represents the [[floor|Floor-(FLR)]] for the cell.
 
 Each collection immediately under the main POB collection represents a separate cell of the POB. For non-r0 (exterior) cells, the Appearance should be a simple [[mesh|Static-Mesh-(MSH)]] object. Otherwise, all its children collections (Collision, Portals, Lights) follow the rules for the r0 cell.
 
+You can assign a more human-friendly name to the cell by renaming the cell collection from, for example, "r2" to "hallway". This will get used by the exporter to become the cell's name, which is used in things like buildouts and server-side infrastructure to refer to this cell. You do **not** need to rename all the children collections (Portals_r2, Collision_r2), or the Appearance meshes (though you might want to for your OCD). The exporter only relies on the top-level cell collection's name and infers all the lower collection relationships simply based on their existence under this collection.
+
 # Portals:
 * Portals must be separate mesh objects, linked into the Portals Collection of both rooms they are meant to link.
    * A "window" should link whatever room its in, and r0. 
