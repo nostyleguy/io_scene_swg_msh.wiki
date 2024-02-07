@@ -6,7 +6,7 @@ POBs do NOT contain the actual mesh data for their cells, nor the data for their
 
 Each cell in a POB must contain one "Appearance" (which can be either a [[Mesh|Static-Mesh-(MSH)]] or an [[LOD|Level-of-detail-(LOD)]]), a [[Floor|Floor-(FLR)]], and references to the Portals it uses. It may also contain Collision Extents and Lights. 
 
-Meshes use the `".pob` file extension and live in the `appearance/` directory
+POBs use the `".pob` file extension and live in the `appearance/` directory
 
 # How to get started:
 
