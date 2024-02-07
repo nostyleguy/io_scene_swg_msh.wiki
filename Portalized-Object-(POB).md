@@ -90,7 +90,7 @@ You can assign a more human-friendly name to the cell by renaming the cell colle
 
 # Connecting Cells:
 
-To ensure smooth transitions between cells, both floors of 2 adjoining cells should contain virtually the same edge (I call this the "threshold" edge). That is, the verts of both edges are in exactly the same location, even though they exist separately in both meshes. This can be tricky to accomplish. Once you have the threshold edge on one floor, you can duplicate it, separate it, join it to the _other) cell's floor, and then fill it in with faces. 
+To ensure smooth transitions between cells, both floors of 2 adjoining cells should contain virtually the same edge (I call this the "threshold" edge). That is, the verts of both edges are in exactly the same location, even though they exist separately in both meshes. This can be tricky to accomplish. Once you have the threshold edge on one floor, you can duplicate it, separate it, join it to the _other_ cell's floor, and then fill it in with faces. 
 
 In addition to both floors containing the same edge, the portal connecting them must go "through" the plane formed by this edge. The portal geometry can be wider/taller than the edge, but it must be on virtually the same plane. It can also be slightly underneath the edge, but not above:
 ![Valid Portal Placement](https://media.discordapp.net/attachments/881021263835955290/1146139273171570698/image.png?ex=65cbab60&is=65b93660&hm=7c1deb563a201d68393dc2f657e67d3350725af56b292552eb2fffb9916cd1b6&=&format=webp&quality=lossless&width=1440&height=921) 
