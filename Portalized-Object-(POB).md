@@ -22,7 +22,7 @@ You can add a basic hierarchy for 1 room by using:
 ## Main POB Collection (1):
 
 * The starting point of a POB is a Blender Collection. The name of this collection is effectively the name of the POB and will be used when exporting the .pob file
-* Whenever you want to export your LOD, make sure you have this collection selected in the hierarchy, not any lower collection or object!
+* Whenever you want to export your POB, make sure you have this collection selected in the hierarchy, not any lower collection or object!
 
 ## r0 cell (2)
 
