@@ -93,7 +93,7 @@ You can assign a more human-friendly name to the cell by renaming the cell colle
 To ensure smooth transitions between cells, both floors of 2 adjoining cells should contain virtually the same edge (I call this the "threshold" edge). That is, the verts of both edges are in exactly the same location, even though they exist separately in both meshes. This can be tricky to accomplish. Once you have the threshold edge on one floor, you can duplicate it, separate it, join it to the _other_ cell's floor, and then fill it in with faces. 
 
 In addition to both floors containing the same edge, the portal connecting them must go "through" the plane formed by this edge. The portal geometry can be wider/taller than the edge, but it must be on virtually the same plane. It can also be slightly underneath the edge, but not above:
-![Valid Portal Placement](https://cdn.discordapp.com/attachments/881021263835955290/1146139273171570698/image.png?ex=667ef760&is=667da5e0&hm=ccdd071926e591fe334cf2564aa870f72c868b57059523e70cbe88598668fccf&) 
+![Valid Portal Placement](https://i.imgur.com/IDkLNxw.png) 
 
 # Import settings:
 # Output settings:
