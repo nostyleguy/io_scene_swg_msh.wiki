@@ -50,6 +50,7 @@ Floors also contain the "Path Graph" used by the game's NPCs to navigate around 
 
 As a designer, you must add "Cell Waypoint" nodes to your floor to give NPCs an idea of what areas they can reach. Without them, an NPC will not know it can walk anywhere on your floor. You do this by adding objects as children to your floor, and naming them something that starts with "CellWaypoint". Some guidance about placing these:
 * The actual type of object used for the CellWaypoint is irrelevant. The importer will use a basic sphere mesh, but it could be an empty arrows, or a Cube mesh, or anything. 
+* **Important:** your CellWaypoint object needs a float type Custom Property named 'radius'. Theoretically, the radius value can influence how SWG uses certain nodes in the PathGraph, but as far as I have seen, the value is always 1 for every flr in the game. I'll probably remove this requirement at some point, but for now, the exporter will fail without it. 
 * You should have at least one CellWaypoint per POB cell. More will give even better navigation within your cell.
 * The height (Z position) of the nodes is important. It should be on the plane of the triangle, not above or below. This can be hard on any non-level triangle, so avoid placing CellWaypoints on such triangles. 
 * If your floor has any concave parts, you want to set up the CellWaypoints such that connecting them would give NPCs a logical path around your cell without crossing any uncrossable edge or empty space. 
